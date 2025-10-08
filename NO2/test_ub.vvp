@@ -1,0 +1,119 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000022878c17390 .scope module, "test_unified" "test_unified" 2 3;
+ .timescale -9 -12;
+L_0000022878c72c58 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0000022878c6fe20_0 .net *"_ivl_3", 7 0, L_0000022878c72c58;  1 drivers
+L_0000022878c72ca0 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0000022878c705a0_0 .net *"_ivl_8", 7 0, L_0000022878c72ca0;  1 drivers
+v0000022878c700a0_0 .var "a", 7 0;
+v0000022878c6fd80_0 .var "b", 7 0;
+v0000022878c6fba0_0 .net "outa", 15 0, L_0000022878c71ff0;  1 drivers
+v0000022878c70320_0 .net "outb", 15 0, L_0000022878c70fb0;  1 drivers
+v0000022878c6ff60_0 .var "s1", 0 0;
+v0000022878c703c0_0 .var "s2", 0 0;
+v0000022878c70460_0 .var "s3", 0 0;
+v0000022878c706e0_0 .var "s4", 0 0;
+v0000022878c6fce0_0 .var "w", 7 0;
+L_0000022878c71ff0 .concat [ 8 8 0 0], L_0000022878c71370, L_0000022878c72c58;
+L_0000022878c70fb0 .concat [ 8 8 0 0], L_0000022878c719b0, L_0000022878c72ca0;
+S_0000022878c17520 .scope module, "uut" "UnifiedButterflyCombinational" 2 12, 3 3 0, S_0000022878c17390;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "s1";
+    .port_info 1 /INPUT 1 "s2";
+    .port_info 2 /INPUT 1 "s3";
+    .port_info 3 /INPUT 1 "s4";
+    .port_info 4 /INPUT 8 "a";
+    .port_info 5 /INPUT 8 "b";
+    .port_info 6 /INPUT 8 "w";
+    .port_info 7 /OUTPUT 8 "outa";
+    .port_info 8 /OUTPUT 8 "outb";
+v0000022878c176b0_0 .net "a", 7 0, v0000022878c700a0_0;  1 drivers
+v0000022878c17750_0 .net "b", 7 0, v0000022878c6fd80_0;  1 drivers
+RS_0000022878c1f018 .resolv tri, L_0000022878c6f880, L_0000022878c6fa60;
+v0000022878be2ce0_0 .net8 "ka1", 7 0, RS_0000022878c1f018;  2 drivers
+v0000022878be2d80_0 .net "ka2", 7 0, L_0000022878c70000;  1 drivers
+v0000022878be2e20_0 .net "kb1", 7 0, L_0000022878c6f920;  1 drivers
+v0000022878be2ec0_0 .net "kb2", 7 0, L_0000022878c6f9c0;  1 drivers
+v0000022878be2f60_0 .net "kbaw1", 7 0, L_0000022878c71b90;  1 drivers
+v0000022878c6fec0_0 .net "kbaw2", 7 0, L_0000022878c717d0;  1 drivers
+v0000022878c70140_0 .net "kbw", 7 0, L_0000022878c71870;  1 drivers
+v0000022878c70640_0 .net "outa", 7 0, L_0000022878c71370;  1 drivers
+v0000022878c6fb00_0 .net "outb", 7 0, L_0000022878c719b0;  1 drivers
+v0000022878c701e0_0 .net "s1", 0 0, v0000022878c6ff60_0;  1 drivers
+v0000022878c70780_0 .net "s2", 0 0, v0000022878c703c0_0;  1 drivers
+v0000022878c70280_0 .net "s3", 0 0, v0000022878c70460_0;  1 drivers
+v0000022878c70500_0 .net "s4", 0 0, v0000022878c706e0_0;  1 drivers
+v0000022878c6fc40_0 .net "w", 7 0, v0000022878c6fce0_0;  1 drivers
+L_0000022878c6f880 .arith/sum 8, v0000022878c700a0_0, v0000022878c6fd80_0;
+L_0000022878c6fa60 .arith/sum 8, v0000022878c700a0_0, v0000022878c6fd80_0;
+L_0000022878c6f920 .arith/sub 8, v0000022878c700a0_0, v0000022878c6fd80_0;
+L_0000022878c70000 .functor MUXZ 8, RS_0000022878c1f018, v0000022878c700a0_0, v0000022878c6ff60_0, C4<>;
+L_0000022878c6f9c0 .functor MUXZ 8, v0000022878c6fd80_0, L_0000022878c6f920, v0000022878c703c0_0, C4<>;
+L_0000022878c71870 .arith/mult 8, v0000022878c6fce0_0, L_0000022878c6f9c0;
+L_0000022878c71b90 .arith/sum 8, L_0000022878c70000, L_0000022878c71870;
+L_0000022878c717d0 .arith/sub 8, L_0000022878c70000, L_0000022878c71870;
+L_0000022878c71370 .functor MUXZ 8, L_0000022878c71b90, L_0000022878c70000, v0000022878c70460_0, C4<>;
+L_0000022878c719b0 .functor MUXZ 8, L_0000022878c71870, L_0000022878c717d0, v0000022878c706e0_0, C4<>;
+    .scope S_0000022878c17390;
+T_0 ;
+    %vpi_call 2 20 "$dumpfile", "unified.vcd" {0 0 0};
+    %vpi_call 2 21 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000022878c17390 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c6ff60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c703c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c70460_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c706e0_0, 0, 1;
+    %pushi/vec4 10, 0, 8;
+    %store/vec4 v0000022878c700a0_0, 0, 8;
+    %pushi/vec4 3, 0, 8;
+    %store/vec4 v0000022878c6fd80_0, 0, 8;
+    %pushi/vec4 2, 0, 8;
+    %store/vec4 v0000022878c6fce0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c6ff60_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c703c0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c70460_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c706e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 5, 0, 8;
+    %store/vec4 v0000022878c700a0_0, 0, 8;
+    %pushi/vec4 1, 0, 8;
+    %store/vec4 v0000022878c6fd80_0, 0, 8;
+    %pushi/vec4 4, 0, 8;
+    %store/vec4 v0000022878c6fce0_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c6ff60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c703c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022878c70460_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022878c706e0_0, 0, 1;
+    %delay 20000, 0;
+    %vpi_call 2 39 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "ub_tb.v";
+    "UnifiedButterfly.v";
